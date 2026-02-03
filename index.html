@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarah Zoubir will you be my Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 25%, #ffa8c5 50%, #ffc0d9 75%, #ffd6e8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Floating hearts container */
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            animation: float 15s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        /* Different sizes for hearts */
+        .heart.small {
+            font-size: 15px;
+            animation-duration: 12s;
+        }
+
+        .heart.medium {
+            font-size: 25px;
+            animation-duration: 18s;
+        }
+
+        .heart.large {
+            font-size: 35px;
+            animation-duration: 20s;
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0.6;
+            }
+            25% {
+                transform: translateY(-30px) translateX(15px) rotate(5deg);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-60px) translateX(-10px) rotate(-5deg);
+                opacity: 0.7;
+            }
+            75% {
+                transform: translateY(-30px) translateX(20px) rotate(3deg);
+                opacity: 0.8;
+            }
+        }
+
+        /* Card container */
+        .card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        /* Question text */
+        .question {
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-bottom: 40px;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        /* Response message (hidden initially) */
+        .response {
+            font-size: 3rem;
+            color: #d63384;
+            margin-bottom: 0;
+            font-weight: bold;
+            display: none;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Boxes container */
+        .boxes-container {
+            position: relative;
+            display: block;
+            margin-top: 40px;
+            min-height: 200px;
+            text-align: center;
+        }
+
+        /* Yes box - attractive and inviting */
+        .box-yes {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            color: white;
+            border: 3px solid #ff4d8a;
+            padding: 40px 60px;
+            font-size: 2rem;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.5);
+            transition: all 0.3s ease;
+            z-index: 2;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            min-width: 150px;
+            animation: pulse 2s infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(255, 107, 157, 0.5);
+            }
+            50% {
+                box-shadow: 0 8px 35px rgba(255, 107, 157, 0.8);
+            }
+        }
+
+        .box-yes:hover {
+            transform: scale(1.15) rotate(2deg);
+            box-shadow: 0 12px 40px rgba(255, 107, 157, 0.7);
+        }
+
+        .box-yes:active {
+            transform: scale(1.1) rotate(0deg);
+        }
+
+        .box-yes::before {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 1.5rem;
+            animation: sparkle 1.5s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.3) rotate(180deg); opacity: 0.7; }
+        }
+
+        /* No box - visible but less attractive and moves away */
+        .box-no {
+            background: linear-gradient(135deg, #e8e8e8, #d0d0d0);
+            color: #444;
+            border: 3px solid #999;
+            padding: 35px 50px;
+            font-size: 1.8rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.1s ease;
+            position: absolute;
+            z-index: 3;
+            text-align: center;
+            min-width: 140px;
+            opacity: 1;
+        }
+
+        .box-no:hover {
+            background: linear-gradient(135deg, #d8d8d8, #c8c8c8);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Funny escape animation */
+        @keyframes escape {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, -20px) rotate(-10deg);
+            }
+            50% {
+                transform: translate(-15px, 15px) rotate(10deg);
+            }
+            75% {
+                transform: translate(15px, 20px) rotate(-5deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+
+        .box-no.escaping {
+            animation: escape 0.3s ease-out;
+        }
+
+        /* Hide boxes after Yes is clicked */
+        .boxes-container.hidden {
+            display: none;
+        }
+
+        /* Funny message that appears when trying to click No */
+        .funny-message {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #d63384;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .funny-message.show {
+            opacity: 1;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .card {
+                padding: 40px 30px;
+            }
+
+            .question {
+                font-size: 1.8rem;
+            }
+
+            .response {
+                font-size: 2.2rem;
+            }
+
+            .box-yes {
+                padding: 30px 50px;
+                font-size: 1.5rem;
+            }
+
+            .box-no {
+                padding: 20px 30px;
+                font-size: 1.2rem;
+            }
+
+            .boxes-container {
+                min-height: 180px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .question {
+                font-size: 1.5rem;
+            }
+
+            .response {
+                font-size: 1.8rem;
+            }
+
+            .box-yes {
+                padding: 25px 40px;
+                font-size: 1.3rem;
+            }
+
+            .box-no {
+                padding: 15px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Main card -->
+    <div class="card">
+        <div class="question" id="question">Sarah Zoubir will you be my Valentine?</div>
+        <div class="response" id="response">I love you ❤️</div>
+        
+        <div class="boxes-container" id="boxesContainer">
+            <div class="funny-message" id="funnyMessage">Nice try! 😄</div>
+            <div class="box-yes" id="boxYes">Yes ❤️</div>
+            <div class="box-no" id="boxNo">No</div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = 15;
+            const sizes = ['small', 'medium', 'large'];
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = `heart ${sizes[Math.floor(Math.random() * sizes.length)]}`;
+                heart.innerHTML = '❤️';
+                
+                // Random initial position
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                
+                // Random animation delay
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Initialize hearts
+        createHearts();
+
+        // No box escape functionality - make it impossible to click!
+        const boxNo = document.getElementById('boxNo');
+        const boxYes = document.getElementById('boxYes');
+        const card = document.querySelector('.card');
+        const boxesContainer = document.querySelector('.boxes-container');
+        const funnyMessage = document.getElementById('funnyMessage');
+
+        // Initialize No box position - place it independently, not attached to Yes box
+        setTimeout(() => {
+            const boxesContainerRect = boxesContainer.getBoundingClientRect();
+            const boxNoRect = boxNo.getBoundingClientRect();
+            const boxYesRect = boxYes.getBoundingClientRect();
+            
+            // Calculate Yes box position relative to container
+            const yesLeft = boxYesRect.left - boxesContainerRect.left;
+            const yesTop = boxYesRect.top - boxesContainerRect.top;
+            const yesRight = yesLeft + boxYesRect.width;
+            const yesBottom = yesTop + boxYesRect.height;
+            
+            // Calculate available space
+            const maxX = boxesContainerRect.width - boxNoRect.width - 20;
+            const maxY = boxesContainerRect.height - boxNoRect.height - 20;
+            
+            // Find a random position that doesn't overlap with Yes box
+            let newX, newY;
+            let attempts = 0;
+            const padding = 30; // Minimum spacing from Yes box
+            
+            do {
+                newX = Math.random() * maxX;
+                newY = Math.random() * maxY;
+                attempts++;
+                
+                // Check if No box overlaps with Yes box (with padding)
+                const noRight = newX + boxNoRect.width;
+                const noBottom = newY + boxNoRect.height;
+                
+                const overlaps = !(noRight < yesLeft - padding || 
+                                 newX > yesRight + padding || 
+                                 noBottom < yesTop - padding || 
+                                 newY > yesBottom + padding);
+                
+                if (!overlaps || attempts > 100) break;
+            } while (attempts < 100);
+            
+            // Ensure within bounds
+            boxNo.style.left = Math.max(0, Math.min(newX, maxX)) + 'px';
+            boxNo.style.top = Math.max(0, Math.min(newY, maxY)) + 'px';
+        }, 100);
+        
+        const funnyMessages = [
+            'Nice try! 😄',
+            'Nope! Not happening! 😊',
+            'You can\'t catch me! 🏃',
+            'Too slow! ⚡',
+            'Try again! 😉',
+            'Almost... but no! 😄',
+            'I\'m too fast for you! 💨',
+            'You can only say Yes! ❤️'
+        ];
+
+        let lastMoveTime = 0;
+        const moveCooldown = 100; // Minimum time between moves (ms)
+
+        function moveNoBox() {
+            const now = Date.now();
+            if (now - lastMoveTime < moveCooldown) return;
+            lastMoveTime = now;
+
+            const cardRect = card.getBoundingClientRect();
+            const boxNoRect = boxNo.getBoundingClientRect();
+            const boxesContainerRect = boxesContainer.getBoundingClientRect();
+            
+            // Calculate available space within the boxes container
+            const maxX = boxesContainerRect.width - boxNoRect.width - 20;
+            const maxY = boxesContainerRect.height - boxNoRect.height - 20;
+            
+            // Generate random position within container bounds
+            const newX = Math.max(0, Math.random() * maxX);
+            const newY = Math.max(0, Math.random() * maxY);
+            
+            // Add escape animation
+            boxNo.classList.add('escaping');
+            
+            // Apply new position
+            boxNo.style.left = newX + 'px';
+            boxNo.style.top = newY + 'px';
+            
+            // Show funny message
+            const randomMessage = funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+            funnyMessage.textContent = randomMessage;
+            funnyMessage.classList.add('show');
+            
+            setTimeout(() => {
+                boxNo.classList.remove('escaping');
+                funnyMessage.classList.remove('show');
+            }, 300);
+        }
+
+        // Proximity detection - move when cursor gets close (not just on hover)
+        let mouseX = 0, mouseY = 0;
+        
+        document.addEventListener('mousemove', function(e) {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            const boxNoRect = boxNo.getBoundingClientRect();
+            const boxNoCenterX = boxNoRect.left + boxNoRect.width / 2;
+            const boxNoCenterY = boxNoRect.top + boxNoRect.height / 2;
+            
+            // Calculate distance from cursor to box center
+            const distance = Math.sqrt(
+                Math.pow(mouseX - boxNoCenterX, 2) + 
+                Math.pow(mouseY - boxNoCenterY, 2)
+            );
+            
+            // If cursor is within 100px of the box, move it away
+            if (distance < 100) {
+                moveNoBox();
+            }
+        });
+
+        // Mouse enter/over events (backup)
+        boxNo.addEventListener('mouseenter', moveNoBox);
+        boxNo.addEventListener('mouseover', moveNoBox);
+
+        // Touch events for mobile
+        boxNo.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoBox();
+        });
+
+        boxNo.addEventListener('touchmove', function(e) {
+            e.preventDefault();
+            if (e.touches.length > 0) {
+                const touch = e.touches[0];
+                mouseX = touch.clientX;
+                mouseY = touch.clientY;
+                
+                const boxNoRect = boxNo.getBoundingClientRect();
+                const boxNoCenterX = boxNoRect.left + boxNoRect.width / 2;
+                const boxNoCenterY = boxNoRect.top + boxNoRect.height / 2;
+                
+                const distance = Math.sqrt(
+                    Math.pow(mouseX - boxNoCenterX, 2) + 
+                    Math.pow(mouseY - boxNoCenterY, 2)
+                );
+                
+                if (distance < 100) {
+                    moveNoBox();
+                }
+            }
+        });
+
+        // Click event - prevent clicking and move away
+        boxNo.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            moveNoBox();
+        });
+
+        // Yes box click handler
+        const question = document.getElementById('question');
+        const response = document.getElementById('response');
+
+        boxYes.addEventListener('click', function() {
+            // Hide question and boxes
+            question.style.display = 'none';
+            boxesContainer.classList.add('hidden');
+            
+            // Show response message
+            response.style.display = 'block';
+            
+            // Add some floating hearts animation effect
+            setTimeout(() => {
+                for (let i = 0; i < 8; i++) {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'absolute';
+                    heart.style.fontSize = '35px';
+                    heart.style.color = '#ff6b9d';
+                    heart.style.left = (50 + (Math.random() - 0.5) * 100) + '%';
+                    heart.style.top = '50%';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.animation = 'float 2s ease-out forwards';
+                    heart.style.zIndex = '100';
+                    card.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 2000);
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
+
